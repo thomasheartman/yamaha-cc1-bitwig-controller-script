@@ -18,7 +18,14 @@ REPO="$(cd "$(dirname "$0")" && pwd)"
 PLUGIN="com.thomas.bitwig.ypPlugin"
 CC_PLUGINS="$HOME/Library/Application Support/yamaha/ControlCenter/Plugins"
 BW_SCRIPTS="$HOME/Documents/Bitwig Studio/Controller Scripts/Yamaha"
-CC_APP="/Applications/ControlCenter.app"
+# Yamaha's installer moved it here once Corsair/Elgato's Control Center took the old
+# /Applications/ControlCenter.app. Check the bundle ID so a name clash fails loudly.
+CC_APP="/Applications/ControlCenter.localized/ControlCenter.app"
+if [ "$(defaults read "$CC_APP/Contents/Info.plist" CFBundleIdentifier 2>/dev/null)" != com.yamaha.ControlCenter ]; then
+  echo "install.sh: $CC_APP is not Yamaha's ControlCenter. Find it with:" >&2
+  echo "  mdfind \"kMDItemCFBundleIdentifier == 'com.yamaha.ControlCenter'\"" >&2
+  exit 1
+fi
 
 # node_modules is gitignored (prebuilt native binary), so a fresh clone has none. The
 # lockfile is committed, so this resolves to the same version every time.

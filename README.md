@@ -105,7 +105,7 @@ Other fields that matter:
 - There is **no `switchToProfile`** — Yamaha dropped that part of the SDK, so a plugin cannot change profiles. Switching is manual, via the UI or the device's profile buttons.
 - The `sdlink` bridge advertises the CC1 to the Stream Deck app as a **keys-only device** (12 keys, like a Stream Deck MK.2). Binding a `Knob` slot to `com.yamaha.controlcenter.sdlink.sdlink` does nothing — the app has no dial slots. Tested.
 
-Careful: killing ControlCenter means `/Applications/ControlCenter.app`, **never** Apple's `/System/Library/CoreServices/ControlCenter.app`.
+Careful: killing ControlCenter means Yamaha's `/Applications/ControlCenter.localized/ControlCenter.app`, **never** Apple's `/System/Library/CoreServices/ControlCenter.app` or Corsair/Elgato's `/Applications/ControlCenter.app`. Updating ControlCenter wipes `Plugins/` and `MasterProfiles/`, so rerun `install.sh` after every update.
 
 ## Discovered MIDI Map (Simple HUI)
 
